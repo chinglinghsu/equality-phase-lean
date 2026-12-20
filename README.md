@@ -1,8 +1,6 @@
-# Equality phase • Lean 4 • v0.5
+# Equality phase · Lean 4 · v0.7
 
-## Reproduce the proofs
-
-Install elan and Git, extract this archive and work from its root. Use Python 3.9+ and Bash for the audit. Lean and Mathlib are pinned to v4.24.0.
+The 22 v0.5 Lean sources are unchanged. Four new modules prove Appendix A. Install elan, Git, Python 3.9+ and Bash, then run from the archive root with Lean and Mathlib v4.24.0.
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -11,17 +9,20 @@ lake exe cache get
 bash scripts/check.sh
 ```
 
-The script builds the project, imports Unified in a fresh Lean process, and checks 12 declarations against the allowed dependencies propext, Classical.choice and Quot.sound. The workflow in .github/workflows/verify.yml runs this sequence from a networked checkout on pushes, pull requests and manual dispatch. No credentials or write permissions are required for the proof check.
+## What was checked
 
-## Local evidence and limits
+The local Lake build used an empty project output directory and preinstalled Mathlib and dependency objects. The first pass built 25 modules. The second included HalfExact, completing all 26. The offline configuration used for these logs differs from lakefile.toml by omitting the remote require stanza. The upstream package caches were linked into Lake's build search path. Use the normal configuration above on a networked machine.
 
-- verification.txt records a clean direct compilation of all 22 modules with warnings treated as errors, followed by a separate import and axiom audit. SHA256SUMS covers the sources and two configuration files.
-- lake-build.txt records a second build in a separate output tree with Lake. The test used an offline copy of the TOML configuration with the remote require stanza removed and links to the official Mathlib v4.24.0 cache in the build search path. The 22 project sources were byte-identical. The two tests share the toolchain and dependency cache.
-- axiom-audit.txt records the check script with that offline configuration. The networked lake update was blocked by a TLS certificate error during the Git clone. The hosted GitHub workflow has not been run. The included TOML retains the normal upstream dependency.
-- The compiled objects are omitted. The formal claims are independent of Python numerical tests in the manuscript archive.
+lake-build.txt records the final Lake invocation and audit. axiom-audit.txt records a separate direct Lean import check using the same Mathlib cache. Both audits check 15 declarations against the allowlist propext, Classical.choice and Quot.sound. The included workflow runs the build and audit together. This archive has no hosted build result. The [earlier run](https://github.com/chinglinghsu/equality-phase-lean/actions/runs/50676048028) was reported for v0.5 compilation only. Its logs were unavailable from the environment preparing this archive.
 
-## Reading order
+## Appendix A
 
+- HalfBlocks proves identities on arbitrary complex amplitudes with exact phases. The exchange relation and cancellation yield merge_ok.
+- HalfCircuit defines Run on blocks and Executes on full states. Run.full transports the block program to the two original Hadamards and the original interaction restricted by Grid 1. Run.back builds an inverse at equal cost.
+- HalfTree proves the eight-instruction leaf, twenty-instruction merge overhead and the final readout with two implemented swaps.
+- HalfExact proves the dyadic count, the single-bit case and EqualityPhase.Two.Half.half_exact for every positive length. The conclusion gives total cost at most 66 n² and equality with target 0 on every state. Executes counts all instructions together. The separate three-counter separation theorem still uses Grid 2.
+
+## Earlier results
 1. Hadamard.lean defines the normalized matrix, its action, unitarity and the explicit model. The threshold and uniform bounds specialize the generic theory in Costs.lean and Threshold.lean.
 2. Counted.lean introduces Two.Runs with separate counts for products and Hadamards at each position. The noHC and compile proofs preserve product count between the first-position language and quarter-grid block circuits.
 3. Sharp.lean proves the 27/4 coefficient using a dyadic envelope. The earlier 9 bound remains available.
