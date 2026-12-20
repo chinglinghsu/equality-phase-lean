@@ -1,27 +1,29 @@
-# Equality phase • Lean 4 • Phase IV
+# Equality phase • Lean 4 • v0.5
 
-This cumulative project covers the main claims of manuscript v0.4. Lean and Mathlib are pinned to v4.24.0. All 18 source modules are included.
+## Reproduce the proofs
 
-## Build
-
-In the extracted project with elan, Git and network access run
+Install elan and Git, extract this archive and work from its root. Use Python 3.9+ and Bash for the audit. Lean and Mathlib are pinned to v4.24.0.
 
 ```sh
+sha256sum -c SHA256SUMS
 lake update
 lake exe cache get
-lake build
-lake env lean -DwarningAsError=true Threshold.lean
+bash scripts/check.sh
 ```
 
-The actual verification used Lean directly with LEAN_PATH pointing at the official Mathlib cache. In an initially binary-free project directory, each module was compiled with warnings treated as errors. A fresh process imported Audit, Parameters, Bridge and Threshold and queried the exported signatures and axioms. See verification.txt. A fresh installation from the network via Lake has not been tested. No compiled objects are bundled.
+The script builds the project, imports Unified in a fresh Lean process, and checks 12 declarations against the allowed dependencies propext, Classical.choice and Quot.sound. The workflow in .github/workflows/verify.yml runs this sequence from a networked checkout on pushes, pull requests and manual dispatch. No credentials or write permissions are required for the proof check.
 
-## Main declarations in EqualityPhase
+## Local evidence and limits
 
-- threshold in Threshold.lean gives both implications for arbitrary functions b from natural numbers to natural numbers. PolynomialCost means eventually bounded by n^p for some natural p. EnoughPrecision means that for some positive real c, eventually 2^b ≥ c n/log₂ n.
-- uniform_cost gives the constants 1/2 and 3 + π/ε on the logarithmic cost when n ≥ 16 and 2^b ≤ n/log₂ n.
-- Costs.lean defines the minimum via Nat.find and proves attainability for n ≥ 2 in the stated error regime. Its zero fallback for an empty feasible set never enters those conclusions. Model is any family between DiagonalOnly and Circuit. zeroModel and oneModel are the endpoints. The Hadamard-only restriction is covered by these inclusions.
-- theorem2 in Separation.lean uses arbitrary normalized amplitudes in block coordinates. Circuit.lean, Phase.lean and ModularRank.lean provide the determinant, half-circle and rank arguments. Audit.lean constructs a finite exact witness.
-- proposition1 in Upper.lean and precision_cost in Parameters.lean are supported by Agreement.lean, Chord.lean and Products.lean.
-- Two.two_active in Bridge.lean bounds all instructions by 9n². TwoBit.lean, Combine.lean, Leaves.lean, Tree.lean and Exact.lean implement the balanced commutator construction with two input bits.
+- verification.txt records a clean direct compilation of all 22 modules with warnings treated as errors, followed by a separate import and axiom audit. SHA256SUMS covers the sources and two configuration files.
+- lake-build.txt records a second build in a separate output tree with Lake. The test used an offline copy of the TOML configuration with the remote require stanza removed and links to the official Mathlib v4.24.0 cache in the build search path. The 22 project sources were byte-identical. The two tests share the toolchain and dependency cache.
+- axiom-audit.txt records the check script with that offline configuration. The networked lake update was blocked by a TLS certificate error during the Git clone. The hosted GitHub workflow has not been run. The included TOML retains the normal upstream dependency.
+- The compiled objects are omitted. The formal claims are independent of Python numerical tests in the manuscript archive.
 
-The intended application assumes positive register length. The interpretation of the coordinates, the stronger small-error grid-locking claim, the exact diagonal conversion, the numerical tables and originality remain outside these checks.
+## Reading order
+
+1. Hadamard.lean defines the normalized matrix, its action, unitarity and the explicit model. The threshold and uniform bounds specialize the generic theory in Costs.lean and Threshold.lean.
+2. Counted.lean introduces Two.Runs with separate counts for products and Hadamards at each position. The noHC and compile proofs preserve product count between the first-position language and quarter-grid block circuits.
+3. Sharp.lean proves the 27/4 coefficient using a dyadic envelope. The earlier 9 bound remains available.
+4. Unified.lean relates two error conventions by coordinate transport. Two.separation compares total cost against product count for n at least 64. The other 18 modules remain as in v0.4.
+5. The choice of active coordinates, the grid-locking strengthening, exact diagonal conversion, numerical tables and prior-work assessment are not covered by the formal proof. Read the manuscript for the physical scope.
