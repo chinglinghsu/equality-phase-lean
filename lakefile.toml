@@ -1,5 +1,5 @@
 name = "equality_phase"
-version = "0.7.0"
+version = "0.10.0"
 defaultTargets = ["EqualityPhase"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "v4.24.0"
 
 [[lean_lib]]
 name = "EqualityPhase"
-roots = ["ModularRank", "Phase", "Circuit", "Separation", "Audit", "Agreement", "Products", "Chord", "Upper", "Parameters", "TwoBit", "Combine", "Leaves", "Tree", "Exact", "Bridge","Costs","Threshold", "Hadamard", "Sharp", "Counted", "Unified", "HalfBlocks", "HalfCircuit", "HalfTree", "HalfExact"]
+roots = ["ModularRank", "Phase", "Circuit", "Separation", "Audit", "Agreement", "Products", "Chord", "Upper", "Parameters", "TwoBit", "Combine", "Leaves", "Tree", "Exact", "Bridge","Costs","Threshold", "Hadamard", "Sharp", "Counted", "Unified", "HalfBlocks", "HalfCircuit", "HalfTree", "HalfExact", "ExactLower"]
