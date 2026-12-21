@@ -1,0 +1,36 @@
+3.12.16 2.3.5
+Lucas interval checks 86840
+n=1 blocks=1 maximum block spectral error 0.0000e+00
+n=2 blocks=4 maximum block spectral error 9.6057e-16
+n=3 blocks=16 maximum block spectral error 2.7381e-15
+n=4 blocks=64 maximum block spectral error 4.5791e-15
+n=5 blocks=256 maximum block spectral error 8.2763e-15
+n=6 blocks=1024 maximum block spectral error 1.1829e-14
+n=7 blocks=4096 maximum block spectral error 1.5275e-14
+n=8 q=17 K=2 Q=16 matches=0..1 R<=272 fixed=0.19603428 optimized=0.09813535
+n=12 q=17 K=3 Q=16 matches=0..2 R<=272 fixed=0.39018064 optimized=0.19603428
+n=12 q=37 K=3 Q=32 matches=0..2 R<=1184 fixed=0.19603428 optimized=0.09813535
+n=13 q=67 K=3 Q=64 matches=0..2 R<=4288 fixed=0.09813535 optimized=0.04908246
+n, digit, locked, circuit: 8 6 127 202
+n, digit, locked, circuit: 9 7 255 282
+n, digit, locked, circuit: 10 9 511 362
+n, digit, locked, circuit: 11 11 1023 442
+n, digit, locked, circuit: 20 58 524287 1474
+n, digit, locked, circuit: 40 1904 549755813887 5938
+n, digit, locked, circuit: 47 6409 70368744177663 8178
+n, digit, locked, circuit: 48 7622 140737488355327 8498
+n, digit, locked, circuit: 49 9064 281474976710655 8818
+n, digit, locked, circuit: 50 10779 562949953421311 9138
+n, digit, locked, circuit: 51 12819 1125899906842623 9458
+n, digit, locked, circuit: 52 15245 2251799813685247 9778
+n, digit, locked, circuit: 53 18130 4503599627370495 10098
+n, digit, locked, circuit: 64 121974 9223372036854775807 13586
+First strict separation 0 49
+First strict separation 1 10
+n, products, H_a, H_c, total: 1 2 0 0 2
+n, products, H_a, H_c, total: 2 8 4 4 16
+n, products, H_a, H_c, total: 10 362 292 4 658
+n, products, H_a, H_c, total: 49 8818 7076 4 15898
+n, products, H_a, H_c, total: 64 13586 10916 4 24506
+n, products, H_a, H_c, total: 2000 13488466 10791588 4 24280058
+Cost checks passed for n=1..2000

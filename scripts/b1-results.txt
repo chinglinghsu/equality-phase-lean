@@ -1,0 +1,2 @@
+SymPy 1.14.0 PASS: 4 leaves, 4 merges, SWAP, signed readout, 2 final blocks
+PASS: displayed matrix and 10000 tree costs
