@@ -1,6 +1,6 @@
 # Can Finer Phase Resolution Compensate for Restricted Basis Changes? Exact and Approximate Synthesis of the Equality Phase
 
-This repository contains the Lean proofs and Python checks cited in Sections 9–10 of manuscript v0.13. The manuscript cites [commit `440e097`](https://github.com/chinglinghsu/equality-phase-lean/tree/440e09785301317f60e5884baa424be26361abe4). The Lean package has its own version, `0.10.0`.
+This repository contains the Lean proofs and Python checks cited in Sections 9–10 of manuscript v0.13, published as [hexagon:2612.05581v1](https://hexagonmath.org/2612.05581v1). The manuscript cites [commit `440e097`](https://github.com/chinglinghsu/equality-phase-lean/tree/440e09785301317f60e5884baa424be26361abe4). The Lean package has its own version, `0.10.0`.
 
 ## Reproduce the Lean build
 
